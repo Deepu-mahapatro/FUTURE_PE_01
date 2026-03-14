@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Zap, ArrowLeft } from "lucide-react";
+import { PenTool, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
 const ForgotPasswordPage = () => {
@@ -22,9 +22,9 @@ const ForgotPasswordPage = () => {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-              <Zap className="w-4 h-4 text-primary-foreground" />
+              <PenTool className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="text-lg font-bold text-foreground">Foundry AI</span>
+            <span className="text-lg font-extrabold text-foreground">CopyForge</span>
           </Link>
           <h1 className="text-2xl font-extrabold text-foreground">Reset your password</h1>
           <p className="text-sm text-muted-foreground mt-1">We'll send you a reset link</p>
@@ -43,7 +43,7 @@ const ForgotPasswordPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email" className="text-sm font-medium text-foreground">Email</Label>
-              <Input id="email" type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-card" />
+              <Input id="email" type="email" placeholder="you@agency.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-card" />
             </div>
             <Button type="submit" variant="hero" className="w-full">Send reset link</Button>
           </form>

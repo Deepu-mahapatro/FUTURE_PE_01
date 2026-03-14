@@ -1,36 +1,36 @@
 import { motion } from "framer-motion";
-import { Brain, Target, Users, Map, DollarSign, FileText } from "lucide-react";
+import { Type, Layout, Megaphone, Target, PenTool, Globe } from "lucide-react";
 
 const features = [
   {
-    icon: Brain,
-    title: "AI Business Analysis",
-    description: "Deep-learning algorithms analyze your idea against market data, identifying strengths, weaknesses, and untapped opportunities.",
+    icon: Type,
+    title: "Homepage Copy Generation",
+    description: "AI-crafted headlines, subheadlines, and intro paragraphs that communicate your value proposition instantly to visitors.",
+  },
+  {
+    icon: Layout,
+    title: "Services Section Builder",
+    description: "Structured service descriptions with titles, benefits, and persuasive language tailored to your specific business category.",
+  },
+  {
+    icon: Megaphone,
+    title: "CTA Generation",
+    description: "Compelling call-to-action sections with urgency, location-based language, and trust-building messaging that drive conversions.",
   },
   {
     icon: Target,
-    title: "Market Validation",
-    description: "Validate product-market fit with real data. Get TAM, SAM, SOM estimates and demand signals from your target market.",
+    title: "Tone Adaptation",
+    description: "Automatically adapts writing style — friendly for salons & cafes, professional for clinics & agencies, confident for local businesses.",
   },
   {
-    icon: Users,
-    title: "Competitor Research",
-    description: "Automated competitive landscape mapping. Understand positioning, pricing gaps, and differentiation opportunities.",
+    icon: PenTool,
+    title: "Trust Content Builder",
+    description: "Generates credibility signals including experience highlights, certifications, testimonials prompts, and social proof sections.",
   },
   {
-    icon: Map,
-    title: "Startup Roadmap Generator",
-    description: "AI-generated launch roadmap with quarterly milestones, resource allocation, and key performance indicators.",
-  },
-  {
-    icon: DollarSign,
-    title: "Revenue Model Suggestions",
-    description: "Data-driven revenue model recommendations with projected ARR, unit economics, and break-even analysis.",
-  },
-  {
-    icon: FileText,
-    title: "Exportable Reports",
-    description: "Professional PDF reports ready for investors, stakeholders, and board presentations. One-click export.",
+    icon: Globe,
+    title: "Multi-Client Dashboard",
+    description: "Manage copy projects for multiple business clients. Save, edit, regenerate sections, and export ready-to-use content.",
   },
 ];
 
@@ -39,14 +39,14 @@ const FeaturesSection = () => {
     <section id="features" className="py-20 lg:py-28 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary mb-4">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase gradient-surface border text-primary mb-4">
             Features
           </span>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground mb-4">
-            Everything you need to validate and launch
+            Built specifically for local business websites
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            A complete toolkit for founders who treat business building like engineering.
+            Not another generic AI writer. CopyForge understands salons, cafes, clinics, and local services.
           </p>
         </div>
 
@@ -57,11 +57,11 @@ const FeaturesSection = () => {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ delay: i * 0.06, duration: 0.4, ease: [0.2, 0.8, 0.2, 1] as [number, number, number, number] }}
               className="group"
             >
               <div className="rounded-xl bg-card p-6 shadow-card hover:shadow-card-hover transition-all duration-300 h-full border border-transparent hover:border-primary/10">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                <div className="w-10 h-10 rounded-xl gradient-surface flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <feature.icon className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="text-base font-bold text-foreground mb-2">{feature.title}</h3>
