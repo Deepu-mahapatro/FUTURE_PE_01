@@ -1,26 +1,26 @@
 import { motion } from "framer-motion";
-import { Scan, Brain, Rocket } from "lucide-react";
+import { FormInput, Sparkles, FileCheck } from "lucide-react";
 
 const steps = [
   {
-    icon: Scan,
-    title: "Scan",
-    subtitle: "Connect market data",
-    description: "Input your business idea, target market, and budget. Our AI scans millions of data points across industries, competitors, and market trends.",
+    icon: FormInput,
+    title: "Enter Business Details",
+    subtitle: "Tell us about your business",
+    description: "Fill in your business name, type, location, services, target customers, and unique selling points. Our smart form adapts to your business category.",
     step: "01",
   },
   {
-    icon: Brain,
-    title: "Synthesize",
-    subtitle: "AI builds the model",
-    description: "Advanced algorithms generate a complete business model including revenue strategy, marketing plan, competitor analysis, and financial projections.",
+    icon: Sparkles,
+    title: "AI Generates Copy",
+    subtitle: "Professional copywriting in seconds",
+    description: "Our AI analyzes your inputs and generates conversion-focused website copy — including homepage headlines, service descriptions, CTAs, and trust elements.",
     step: "02",
   },
   {
-    icon: Rocket,
-    title: "Scale",
-    subtitle: "Export the roadmap",
-    description: "Get an actionable launch roadmap with milestones, KPIs, and next steps. Export as PDF or share with your team and investors.",
+    icon: FileCheck,
+    title: "Copy, Edit & Export",
+    subtitle: "Ready for your website",
+    description: "Review the generated sections, edit any part, regenerate specific blocks, and export the final copy as structured content ready for any website builder.",
     step: "03",
   },
 ];
@@ -30,14 +30,14 @@ const HowItWorksSection = () => {
     <section id="how-it-works" className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary mb-4">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase gradient-surface border text-primary mb-4">
             How It Works
           </span>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground mb-4">
-            Validate your business model in 60 seconds
+            From business details to website copy in 3 steps
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Three simple steps from raw idea to investor-ready business plan.
+            No copywriting experience needed. Just describe your business and let AI do the heavy lifting.
           </p>
         </div>
 
@@ -48,18 +48,21 @@ const HowItWorksSection = () => {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ delay: i * 0.12, duration: 0.5, ease: [0.2, 0.8, 0.2, 1] as [number, number, number, number] }}
               className="relative group"
             >
-              <div className="rounded-xl bg-card p-6 lg:p-8 shadow-card hover:shadow-card-hover transition-shadow duration-300 h-full">
-                <span className="text-5xl font-extrabold text-muted/80 font-mono-data absolute top-4 right-6">{step.step}</span>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
+              <div className="rounded-xl bg-card p-6 lg:p-8 shadow-card hover:shadow-card-hover transition-shadow duration-300 h-full border">
+                <span className="text-5xl font-extrabold text-muted/60 font-mono-data absolute top-4 right-6">{step.step}</span>
+                <div className="w-12 h-12 rounded-xl gradient-surface flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                   <step.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-1">{step.title}</h3>
                 <p className="text-sm font-medium text-primary mb-3">{step.subtitle}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
               </div>
+              {i < steps.length - 1 && (
+                <div className="hidden md:block absolute top-1/2 -right-4 w-8 text-center text-muted-foreground/30 text-2xl">→</div>
+              )}
             </motion.div>
           ))}
         </div>
