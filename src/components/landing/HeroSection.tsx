@@ -10,7 +10,7 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { ease: [0.2, 0.8, 0.2, 1], duration: 0.5 } },
+  visible: { opacity: 1, y: 0, transition: { ease: [0.2, 0.8, 0.2, 1] as [number, number, number, number], duration: 0.5 } },
 };
 
 const HeroSection = () => {
