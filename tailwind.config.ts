@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -71,6 +72,9 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      height: {
+        "13": "3.25rem",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -96,8 +100,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "slide-up": "slide-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "fade-in": "fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+        "slide-up": "slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
         shimmer: "shimmer 2s linear infinite",
       },
     },

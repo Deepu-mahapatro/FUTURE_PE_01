@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 const plans = [
@@ -35,54 +35,74 @@ const plans = [
 
 const PricingSection = () => {
   return (
-    <section id="pricing" className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase gradient-surface border text-primary mb-4">
+    <section id="pricing" className="py-24 lg:py-32 bg-card relative overflow-hidden">
+      <div className="absolute inset-0 gradient-mesh opacity-40" />
+      <div className="container mx-auto px-4 lg:px-6 relative z-10">
+        <div className="text-center mb-16 lg:mb-20">
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-primary/15 bg-primary/[0.06] text-primary mb-5"
+          >
             Pricing
-          </span>
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground mb-4">
-            Affordable for every freelancer and agency
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 }}
+            className="text-3xl lg:text-[2.75rem] font-extrabold text-foreground mb-5 leading-tight"
+          >
+            Simple, transparent pricing
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-muted-foreground max-w-lg mx-auto text-lg"
+          >
             Start free. Upgrade when you need more projects and export options.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.4, ease: [0.2, 0.8, 0.2, 1] as [number, number, number, number] }}
-              className={`rounded-xl p-6 lg:p-8 border ${
+              transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+              className={`rounded-2xl p-7 lg:p-8 border transition-all duration-300 ${
                 plan.highlighted
-                  ? "bg-card shadow-elevated ring-1 ring-primary/30 relative"
-                  : "bg-card shadow-card"
+                  ? "bg-background shadow-elevated ring-2 ring-primary/20 relative scale-[1.02]"
+                  : "bg-background shadow-card hover:shadow-card-hover"
               }`}
             >
               {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-bold gradient-primary text-primary-foreground">
-                  Most Popular
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] uppercase tracking-wider font-bold gradient-primary text-primary-foreground flex items-center gap-1.5 shadow-glow">
+                  <Sparkles className="w-3 h-3" /> Most Popular
                 </span>
               )}
               <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
-              <div className="mt-3 mb-1">
+              <div className="mt-4 mb-2">
                 <span className="text-4xl font-extrabold font-mono-data text-foreground">{plan.price}</span>
-                <span className="text-sm text-muted-foreground ml-1">{plan.period}</span>
+                <span className="text-sm text-muted-foreground ml-1.5">{plan.period}</span>
               </div>
-              <p className="text-sm text-muted-foreground mb-6">{plan.description}</p>
+              <p className="text-sm text-muted-foreground mb-7">{plan.description}</p>
               <Link to="/generator">
-                <Button variant={plan.highlighted ? "hero" : "outline"} className="w-full mb-6">
+                <Button variant={plan.highlighted ? "hero" : "outline"} className={`w-full mb-7 ${plan.highlighted ? "shadow-glow" : ""}`}>
                   {plan.cta}
                 </Button>
               </Link>
-              <ul className="space-y-3">
+              <ul className="space-y-3.5">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-foreground">
-                    <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  <li key={f} className="flex items-center gap-2.5 text-sm text-foreground">
+                    <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Check className="w-3 h-3 text-primary" />
+                    </span>
                     {f}
                   </li>
                 ))}
