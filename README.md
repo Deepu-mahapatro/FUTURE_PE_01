@@ -1,73 +1,62 @@
-# Welcome to your Lovable project
+# FUTURE_PE_01 – Prompt Engineering Project
 
-## Project info
+## Project Overview
+This project demonstrates how AI can generate professional website copy using structured prompts.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+The website was built using Lovable and showcases AI-generated content for a business service website.
 
-## How can I edit this code?
+## Business Chosen
+Copy Business – AI Website Copywriting Service
 
-There are several ways of editing your application.
+This business helps companies create professional website content using AI tools.
 
-**Use Lovable**
+## Problem
+Many small businesses struggle to write clear and persuasive website content.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Poor website copy often leads to:
+- low customer trust
+- poor messaging
+- fewer conversions
 
-Changes made via Lovable will be committed automatically to this repo.
+## Solution
+This project uses prompt engineering to generate high-quality website copy including:
 
-**Use your preferred IDE**
+- Homepage content
+- Services page descriptions
+- Call-to-action sections
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+AI allows businesses to generate professional website content quickly and efficiently.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Tools Used
 
-Follow these steps:
+Lovable – AI website builder  
+ChatGPT – AI content generation  
+GitHub – project documentation and version control
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Prompt Logic
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Prompts were designed to guide AI to generate structured website content.
 
-# Step 3: Install the necessary dependencies.
-npm i
+Each prompt specifies:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+- content type
+- tone
+- sections required
+- target audience
 
-**Edit a file directly in GitHub**
+This ensures the AI produces clear, professional, and conversion-focused copy.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Website Prototype
+https://copy-businesss.lovable.app
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Repository Structure
+FUTURE_PE_01
+│
+├── src
+├── index.html
+├── package.json
+│
+├── prompts.md
+├── outputs.md
+└── README.md
+This repository includes the website code and the prompt engineering documentation required for the Future Interns task.
