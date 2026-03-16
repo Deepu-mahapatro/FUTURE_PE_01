@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PenTool, Sparkles, Copy, Check, ArrowLeft, RefreshCw, Download, ChevronDown } from "lucide-react";
+import { PenTool, Sparkles, Copy, Check, RefreshCw, Download, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
@@ -129,21 +129,23 @@ const GeneratorPage = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Top bar */}
-      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-30">
-        <div className="container mx-auto flex items-center justify-between h-14 px-4">
+      <header className="border-b glass sticky top-0 z-30">
+        <div className="container mx-auto flex items-center justify-between h-14 px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg gradient-primary flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
                 <PenTool className="w-3.5 h-3.5 text-primary-foreground" />
               </div>
               <span className="text-sm font-extrabold text-foreground">CopyForge</span>
             </Link>
-            <span className="text-muted-foreground/40">|</span>
-            <span className="text-sm font-medium text-foreground">Generator</span>
+            <div className="w-px h-5 bg-border" />
+            <span className="text-sm font-semibold text-foreground">Generator</span>
           </div>
           <div className="flex items-center gap-2">
             <Link to="/dashboard">
-              <Button variant="ghost" size="sm">Dashboard</Button>
+              <Button variant="ghost" size="sm" className="gap-1.5">
+                <LayoutGrid className="w-3.5 h-3.5" /> Dashboard
+              </Button>
             </Link>
             <Link to="/login">
               <Button variant="outline" size="sm">Sign in</Button>
@@ -152,107 +154,109 @@ const GeneratorPage = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-6 items-start">
+      <div className="container mx-auto px-4 lg:px-6 py-8 lg:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] gap-7 items-start">
           {/* Input Form */}
           <div className="lg:sticky lg:top-20">
-            <div className="rounded-xl bg-card p-6 shadow-card border">
-              <h2 className="text-lg font-bold text-foreground mb-1">Business Details</h2>
-              <p className="text-xs text-muted-foreground mb-5">Fill in your business info to generate website copy.</p>
+            <div className="rounded-2xl bg-card p-7 shadow-card border">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-foreground">Business Details</h2>
+                  <p className="text-xs text-muted-foreground">Fill in your info to generate website copy</p>
+                </div>
+              </div>
 
               <form onSubmit={handleGenerate} className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Business Name *</Label>
+                  <Label className="text-sm font-semibold text-foreground">Business Name *</Label>
                   <Input
                     placeholder="e.g., Glow Beauty Studio"
                     value={input.businessName}
                     onChange={(e) => setInput((p) => ({ ...p, businessName: e.target.value }))}
                     required
-                    className="bg-background"
+                    className="h-11 bg-background"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Business Type *</Label>
-                  <Select value={input.businessType} onValueChange={(v) => handleTypeChange(v as BusinessType)}>
-                    <SelectTrigger className="bg-background">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {BUSINESS_TYPES.map((bt) => (
-                        <SelectItem key={bt.value} value={bt.value}>
-                          {bt.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label className="text-sm font-semibold text-foreground">Business Type *</Label>
+                    <Select value={input.businessType} onValueChange={(v) => handleTypeChange(v as BusinessType)}>
+                      <SelectTrigger className="h-11 bg-background">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {BUSINESS_TYPES.map((bt) => (
+                          <SelectItem key={bt.value} value={bt.value}>{bt.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-sm font-semibold text-foreground">Tone</Label>
+                    <Select value={input.tone} onValueChange={(v) => setInput((p) => ({ ...p, tone: v as ToneType }))}>
+                      <SelectTrigger className="h-11 bg-background">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="friendly">Friendly</SelectItem>
+                        <SelectItem value="professional">Professional</SelectItem>
+                        <SelectItem value="confident">Confident</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">City / Location *</Label>
+                  <Label className="text-sm font-semibold text-foreground">City / Location *</Label>
                   <Input
                     placeholder="e.g., Mumbai, Andheri West"
                     value={input.location}
                     onChange={(e) => setInput((p) => ({ ...p, location: e.target.value }))}
                     required
-                    className="bg-background"
+                    className="h-11 bg-background"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Target Customers</Label>
+                  <Label className="text-sm font-semibold text-foreground">Target Customers</Label>
                   <Input
                     placeholder="e.g., Young professionals aged 25-40"
                     value={input.targetCustomers}
                     onChange={(e) => setInput((p) => ({ ...p, targetCustomers: e.target.value }))}
-                    className="bg-background"
+                    className="h-11 bg-background"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Key Services * (comma separated)</Label>
+                  <Label className="text-sm font-semibold text-foreground">Key Services * <span className="text-muted-foreground font-normal">(comma separated)</span></Label>
                   <Textarea
                     placeholder="e.g., Haircut, Hair Color, Facial, Bridal Makeup"
                     value={input.keyServices}
                     onChange={(e) => setInput((p) => ({ ...p, keyServices: e.target.value }))}
                     required
-                    className="bg-background min-h-[70px]"
+                    className="bg-background min-h-[72px] resize-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Unique Selling Points</Label>
+                  <Label className="text-sm font-semibold text-foreground">Unique Selling Points</Label>
                   <Textarea
-                    placeholder="e.g., Organic products, 10+ years experience, Award-winning stylists"
+                    placeholder="e.g., Organic products, 10+ years experience"
                     value={input.uniqueSellingPoints}
                     onChange={(e) => setInput((p) => ({ ...p, uniqueSellingPoints: e.target.value }))}
-                    className="bg-background min-h-[60px]"
+                    className="bg-background min-h-[60px] resize-none"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-foreground">Tone</Label>
-                  <Select value={input.tone} onValueChange={(v) => setInput((p) => ({ ...p, tone: v as ToneType }))}>
-                    <SelectTrigger className="bg-background">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="friendly">Friendly & Warm</SelectItem>
-                      <SelectItem value="professional">Professional & Authoritative</SelectItem>
-                      <SelectItem value="confident">Simple & Confident</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <Button type="submit" variant="hero" className="w-full" disabled={generating}>
+                <Button type="submit" variant="hero" className="w-full h-11 shadow-glow" disabled={generating}>
                   {generating ? (
-                    <>
-                      <RefreshCw className="w-4 h-4 mr-1 animate-spin" /> Generating...
-                    </>
+                    <><RefreshCw className="w-4 h-4 mr-1.5 animate-spin" /> Generating...</>
                   ) : (
-                    <>
-                      <Sparkles className="w-4 h-4 mr-1" /> Generate Website Copy
-                    </>
+                    <><Sparkles className="w-4 h-4 mr-1.5" /> Generate Website Copy</>
                   )}
                 </Button>
               </form>
@@ -263,19 +267,13 @@ const GeneratorPage = () => {
           <div className="min-h-[500px]">
             <AnimatePresence mode="wait">
               {generating ? (
-                <motion.div
-                  key="loading"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-4"
-                >
+                <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
                   {["Homepage Headline", "Subheadline", "Introduction", "Services", "CTA"].map((label, i) => (
-                    <div key={label} className="rounded-xl bg-card p-5 shadow-card border">
-                      <div className="h-4 w-24 bg-muted rounded animate-pulse mb-3" />
-                      <div className="space-y-2">
-                        <div className="h-3 bg-muted rounded animate-pulse" style={{ width: `${80 - i * 10}%`, animationDelay: `${i * 0.1}s` }} />
-                        <div className="h-3 bg-muted rounded animate-pulse" style={{ width: `${60 - i * 5}%`, animationDelay: `${i * 0.15}s` }} />
+                    <div key={label} className="rounded-2xl bg-card p-6 shadow-card border">
+                      <div className="h-3 w-28 bg-muted rounded-full animate-pulse mb-4" />
+                      <div className="space-y-2.5">
+                        <div className="h-3 bg-muted rounded-full animate-pulse" style={{ width: `${85 - i * 10}%`, animationDelay: `${i * 0.1}s` }} />
+                        <div className="h-3 bg-muted rounded-full animate-pulse" style={{ width: `${65 - i * 5}%`, animationDelay: `${i * 0.15}s` }} />
                       </div>
                     </div>
                   ))}
@@ -288,20 +286,18 @@ const GeneratorPage = () => {
                   variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.06 } } }}
                   className="space-y-4"
                 >
-                  {/* Export controls */}
                   <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-bold text-foreground">Generated Copy</h2>
+                    <h2 className="text-xl font-bold text-foreground">Generated Copy</h2>
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm" onClick={handleCopyAll}>
-                        <Copy className="w-3.5 h-3.5 mr-1" /> Copy All
+                      <Button variant="outline" size="sm" onClick={handleCopyAll} className="gap-1.5">
+                        <Copy className="w-3.5 h-3.5" /> Copy All
                       </Button>
-                      <Button variant="outline" size="sm" onClick={handleExportMarkdown}>
-                        <Download className="w-3.5 h-3.5 mr-1" /> Markdown
+                      <Button variant="outline" size="sm" onClick={handleExportMarkdown} className="gap-1.5">
+                        <Download className="w-3.5 h-3.5" /> Export .md
                       </Button>
                     </div>
                   </div>
 
-                  {/* Sections */}
                   <CopyBlock label="Homepage Headline" content={copy.headline} field="headline" copiedField={copiedField} onCopy={handleCopy} large />
                   <CopyBlock label="Subheadline" content={copy.subheadline} field="subheadline" copiedField={copiedField} onCopy={handleCopy} />
                   <CopyBlock label="Introduction Paragraph" content={copy.introParagraph} field="intro" copiedField={copiedField} onCopy={handleCopy} />
@@ -309,43 +305,27 @@ const GeneratorPage = () => {
 
                   {/* Services */}
                   <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}>
-                    <div className="rounded-xl bg-card p-5 shadow-card border">
-                      <div className="flex items-center justify-between mb-4">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Services Section</p>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 text-xs"
-                          onClick={() =>
-                            handleCopy(
-                              copy.services.map((s) => `${s.title}\n${s.description}\n${s.benefits}`).join("\n\n"),
-                              "services-all"
-                            )
-                          }
-                        >
-                          {copiedField === "services-all" ? <Check className="w-3 h-3 mr-1" /> : <Copy className="w-3 h-3 mr-1" />}
-                          Copy All
+                    <div className="rounded-2xl bg-card p-6 shadow-card border">
+                      <div className="flex items-center justify-between mb-5">
+                        <p className="text-xs font-bold uppercase tracking-wider text-primary">Services Section</p>
+                        <Button variant="ghost" size="sm" className="h-7 text-xs gap-1" onClick={() => handleCopy(copy.services.map((s) => `${s.title}\n${s.description}\n${s.benefits}`).join("\n\n"), "services-all")}>
+                          {copiedField === "services-all" ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} Copy All
                         </Button>
                       </div>
-                      <div className="space-y-4">
+                      <div className="space-y-3">
                         {copy.services.map((service, i) => (
-                          <div key={i} className="rounded-lg border bg-muted/20 p-4 group">
+                          <div key={i} className="rounded-xl border bg-background/50 p-5 group hover:shadow-card transition-all duration-200">
                             <div className="flex items-start justify-between mb-2">
                               <h4 className="font-bold text-sm text-foreground">{service.title}</h4>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-6 text-xs opacity-0 group-hover:opacity-100 transition-opacity"
-                                onClick={() =>
-                                  handleCopy(`${service.title}\n${service.description}\n\nBenefits: ${service.benefits}\n\nWhy Choose Us: ${service.whyChoose}`, `service-${i}`)
-                                }
-                              >
+                              <Button variant="ghost" size="sm" className="h-6 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleCopy(`${service.title}\n${service.description}\n\nBenefits: ${service.benefits}\n\nWhy Choose Us: ${service.whyChoose}`, `service-${i}`)}>
                                 {copiedField === `service-${i}` ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                               </Button>
                             </div>
-                            <p className="text-sm text-muted-foreground leading-relaxed mb-2">{service.description}</p>
-                            <p className="text-xs text-muted-foreground"><strong className="text-foreground">Benefits:</strong> {service.benefits}</p>
-                            <p className="text-xs text-muted-foreground mt-1"><strong className="text-foreground">Why Choose Us:</strong> {service.whyChoose}</p>
+                            <p className="text-sm text-muted-foreground leading-relaxed mb-3">{service.description}</p>
+                            <div className="space-y-1.5">
+                              <p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">Benefits:</span> {service.benefits}</p>
+                              <p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">Why Choose Us:</span> {service.whyChoose}</p>
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -354,18 +334,13 @@ const GeneratorPage = () => {
 
                   {/* CTAs */}
                   <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}>
-                    <div className="rounded-xl bg-card p-5 shadow-card border">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">Call to Action Sections</p>
+                    <div className="rounded-2xl bg-card p-6 shadow-card border">
+                      <p className="text-xs font-bold uppercase tracking-wider text-primary mb-4">Call to Action Sections</p>
                       <div className="space-y-3">
                         {copy.ctas.map((cta, i) => (
-                          <div key={i} className="flex items-start justify-between gap-3 rounded-lg border bg-muted/20 p-3 group">
+                          <div key={i} className="flex items-start justify-between gap-3 rounded-xl border bg-background/50 p-4 group hover:shadow-card transition-all duration-200">
                             <p className="text-sm text-foreground leading-relaxed">{cta}</p>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-6 text-xs opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
-                              onClick={() => handleCopy(cta, `cta-${i}`)}
-                            >
+                            <Button variant="ghost" size="sm" className="h-6 text-xs opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" onClick={() => handleCopy(cta, `cta-${i}`)}>
                               {copiedField === `cta-${i}` ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                             </Button>
                           </div>
@@ -374,26 +349,20 @@ const GeneratorPage = () => {
                     </div>
                   </motion.div>
 
-                  {/* Regenerate */}
-                  <div className="text-center pt-2">
-                    <Button variant="outline" onClick={handleGenerate}>
-                      <RefreshCw className="w-4 h-4 mr-1" /> Regenerate All Copy
+                  <div className="text-center pt-3">
+                    <Button variant="outline" onClick={handleGenerate} className="gap-1.5">
+                      <RefreshCw className="w-4 h-4" /> Regenerate All Copy
                     </Button>
                   </div>
                 </motion.div>
               ) : (
-                <motion.div
-                  key="empty"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col items-center justify-center h-full min-h-[400px] text-center"
-                >
-                  <div className="w-16 h-16 rounded-2xl gradient-surface flex items-center justify-center mb-4">
-                    <PenTool className="w-8 h-8 text-primary/40" />
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center h-full min-h-[500px] text-center">
+                  <div className="w-20 h-20 rounded-2xl gradient-surface flex items-center justify-center mb-6">
+                    <PenTool className="w-9 h-9 text-primary/30" />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2">Ready to generate</h3>
-                  <p className="text-sm text-muted-foreground max-w-sm">
-                    Fill in your business details on the left and click "Generate Website Copy" to see professional, conversion-ready copy for your website.
+                  <h3 className="text-xl font-bold text-foreground mb-2">Ready to generate</h3>
+                  <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+                    Fill in your business details on the left and click "Generate Website Copy" to create professional, conversion-ready content.
                   </p>
                 </motion.div>
               )}
@@ -412,7 +381,7 @@ const CopyBlock = ({
   field,
   copiedField,
   onCopy,
-  large = false,
+  large,
 }: {
   label: string;
   content: string;
@@ -422,17 +391,11 @@ const CopyBlock = ({
   large?: boolean;
 }) => (
   <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}>
-    <div className="rounded-xl bg-card p-5 shadow-card border group">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{label}</p>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 text-xs opacity-0 group-hover:opacity-100 transition-opacity"
-          onClick={() => onCopy(content, field)}
-        >
-          {copiedField === field ? <Check className="w-3 h-3 mr-1" /> : <Copy className="w-3 h-3 mr-1" />}
-          {copiedField === field ? "Copied" : "Copy"}
+    <div className="rounded-2xl bg-card p-6 shadow-card border group hover:shadow-card-hover transition-all duration-200">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-xs font-bold uppercase tracking-wider text-primary">{label}</p>
+        <Button variant="ghost" size="sm" className="h-7 text-xs gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => onCopy(content, field)}>
+          {copiedField === field ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} Copy
         </Button>
       </div>
       <p className={`text-foreground leading-relaxed ${large ? "text-xl font-bold" : "text-sm"}`}>{content}</p>
